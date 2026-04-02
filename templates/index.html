@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>AGENDA DO DIA</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1> 🌸 Agenda do dia</h1>
+
+    <!--  adicionar tarefa -->
+    <form method="POST" class="form">
+        <input type="text" name="task" placeholder="Nova tarefa..." required>
+        <button type="submit">+</button>
+    </form>
+
+    <!--  Filtros -->
+    <div class="filters">
+        <a href="/?filter=all">Todas</a>
+        <a href="/?filter=todo">Pendentes</a>
+        <a href="/?filter=done">Concluídas</a>
+    </div>
+
+    <!--  Lista de tarefas -->
+    <ul class="task-list">
+
+       
+        {% for task in tasks %}
+
+        <!-- se estiver concluída  adiciona classe "done" -->
+        <li class="{{ 'done' if task.done else '' }}">
+            
+            <div>
+                <!-- texto da tarefa -->
+                <span class="task-text">{{ task.text }}</span>
+
+                <!-- data -->
+                <small>{{ task.date }}</small>
+            </div>
+
+            <!-- botões -->
+            <div class="actions">
+                <!-- marcar como concluída -->
+                <a href="/toggle/{{ loop.index0 }}">✔️</a>
+
+                <!-- deletar -->
+                <a href="/delete/{{ loop.index0 }}">🗑️</a>
+            </div>
+        </li>
+
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>

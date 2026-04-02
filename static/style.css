@@ -1,0 +1,145 @@
+
+body {
+    font-family: 'Segoe UI', sans-serif; /* fonte */
+    
+    /* fundo degradê */
+    background: linear-gradient(135deg, #f2569c, #c179da);
+
+    /* centraliza tudo no meio*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+    margin: 0;
+
+    color: white; /* cor padrão do texto */
+}
+
+
+/*  Caixa principal */
+.container {
+    background: #800484; /* cor da caixa */
+    padding: 30px;
+
+    border-radius: 16px; /* bordas arredondadas */
+    width: 380px;
+
+    /* sombra */
+    box-shadow: 0 10px 100px rgba(0, 0, 0, 0.622);
+}
+
+
+/*  Título */
+h1 {
+    text-align: center;
+}
+
+
+/*  input + botão */
+.form {
+    display: flex; /* deixa lado a lado */
+    gap: 10px; /* espaço entre eles */
+    margin-bottom: 15px;
+}
+
+
+/*  Campo de texto */
+input {
+    flex: 1; /* ocupa o máximo possível */
+    padding: 10px;
+
+    border-radius: 8px;
+    border: none; /* remove borda padrão */
+}
+
+
+/*  Botão adicionar */
+button {
+    padding: 10px 15px;
+
+    border: none;
+    background: #eb008d; 
+
+    color: white;
+    border-radius: 8px;
+
+    cursor: pointer; /* mãozinha ao passar mouse */
+}
+
+
+/*  Efeito ao passar o mouse */
+button:hover {
+    background: #f2569c;
+}
+
+
+/*  Áreas (Todas / Pendentes / Concluídas) */
+.filters {
+    display: flex;
+    justify-content: space-between; 
+    margin-bottom: 15px;
+}
+
+
+
+.filters a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+
+/*  Lista de tarefas */
+.task-list {
+    list-style: none; /* remove bolinhas */
+    padding: 0;
+}
+
+
+/*  Cada tarefa */
+.task-list li {
+    background: #eb008d;
+    padding: 12px;
+
+    border-radius: 10px;
+    margin-bottom: 10px;
+
+    display: flex;
+    justify-content: space-between; /* texto de um lado e botões do outro */
+    align-items: center;
+}
+
+
+/*  Quando a tarefa está concluída */
+.task-list li.done {
+    background: #f2569c;
+    text-decoration: line-through; /* risca o texto */
+}
+
+
+/*  Texto da tarefa */
+.task-text {
+    display: block;
+}
+
+
+/*  Data pequena */
+small {
+    font-size: 11px;
+    color: #aaa;
+}
+
+
+/*  Botões (✔️ e 🗑️) */
+.actions a {
+    margin-left: 10px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+
+/*  Efeito ao passar mouse nos botões */
+.actions a:hover {
+    opacity: 0.7;
+}
